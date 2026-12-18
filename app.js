@@ -718,7 +718,10 @@ document.getElementById("editChallengeBtn").addEventListener("click", () => {
   targetAmountInput.value = formatNumber(challenge.targetAmount);
   dailyBudgetInput.value = formatNumber(challenge.dailyBudget);
 
-  lastEditedBudgetField = "target";
+  // 핵심 수정:
+  // 기존 도전의 날짜를 변경하면 하루 예산을 유지하고
+  // 목표 금액을 변경된 전체 날짜 수에 맞춰 자동 계산
+  lastEditedBudgetField = "daily";
 
   document.getElementById("editorTitle").textContent = "소비 도전 수정";
 
