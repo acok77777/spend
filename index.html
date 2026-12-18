@@ -13,7 +13,6 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -54,13 +53,12 @@
       </div>
 
       <div id="challengeList" class="challenge-list"></div>
-
       <div id="pagination" class="pagination"></div>
 
     </section>
 
 
-    <!-- 새 도전 만들기 -->
+    <!-- 새 도전 만들기 / 수정 -->
     <section id="editorView" class="view hidden">
 
       <div class="section-heading">
@@ -84,18 +82,10 @@
         >
 
         <label for="startDate">시작 날짜</label>
-        <input
-          type="date"
-          id="startDate"
-          required
-        >
+        <input type="date" id="startDate" required>
 
         <label for="endDate">종료 날짜</label>
-        <input
-          type="date"
-          id="endDate"
-          required
-        >
+        <input type="date" id="endDate" required>
 
         <label for="targetAmount">목표 금액 (원)</label>
         <input
@@ -122,26 +112,16 @@
         </p>
 
         <div class="form-actions">
-
-          <button
-            type="button"
-            id="cancelEditBtn"
-            class="secondary-btn"
-          >
+          <button type="button" id="cancelEditBtn" class="secondary-btn">
             취소
           </button>
 
-          <button
-            type="submit"
-            class="primary-btn"
-          >
+          <button type="submit" class="primary-btn">
             저장하기
           </button>
-
         </div>
 
       </form>
-
     </section>
 
 
@@ -158,25 +138,26 @@
         <p id="detailPeriod"></p>
       </div>
 
+      <!-- 오늘 기준 누적 요약 -->
       <div class="summary-grid">
 
         <div class="summary-card">
-          <span>목표 금액</span>
+          <span>총 설정기간 목표금액</span>
           <strong id="summaryTarget">0원</strong>
         </div>
 
         <div class="summary-card">
-          <span>총 예산</span>
+          <span id="summaryBudgetLabel">누적예산</span>
           <strong id="summaryBudget">0원</strong>
         </div>
 
         <div class="summary-card">
-          <span>총 지출</span>
+          <span id="summarySpentLabel">누적지출</span>
           <strong id="summarySpent">0원</strong>
         </div>
 
         <div class="summary-card">
-          <span>절약 금액</span>
+          <span id="summarySavedLabel">누적 절약금액</span>
           <strong id="summarySaved">0원</strong>
         </div>
 
@@ -201,9 +182,7 @@
       </div>
 
       <div class="table-wrap">
-
         <table class="spending-table">
-
           <thead>
             <tr>
               <th>날짜</th>
@@ -215,33 +194,22 @@
           </thead>
 
           <tbody id="dailyRows"></tbody>
-
         </table>
-
       </div>
 
       <div class="detail-actions">
-
-        <button
-          id="editChallengeBtn"
-          class="secondary-btn"
-        >
+        <button id="editChallengeBtn" class="secondary-btn">
           도전 수정
         </button>
 
-        <button
-          id="deleteChallengeBtn"
-          class="delete-btn"
-        >
+        <button id="deleteChallengeBtn" class="delete-btn">
           도전 삭제
         </button>
-
       </div>
 
     </section>
 
   </main>
-
 
   <footer class="app-footer">
     <p>MY SPENDING JOURNAL ♡</p>
