@@ -710,7 +710,7 @@ button {
   }
 
   .spending-table td:nth-child(5)::before {
-    content: "🌸 절약 금액";
+    content: "🌸 절약한 금액";
   }
 
   .spending-table td:nth-child(2) {
