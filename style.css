@@ -368,11 +368,11 @@ button {
   display: block;
   margin-bottom: 8px;
   color: var(--subtext);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .summary-card strong {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 800;
   overflow-wrap: anywhere;
 }
