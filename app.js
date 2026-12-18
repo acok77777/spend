@@ -10,6 +10,7 @@ const PAGE_SIZE = 10;
 let challenges = [];
 let currentPage = 1;
 let currentChallengeId = null;
+let midnightTimer = null;
 
 // HTML 요소
 const homeView = document.getElementById("homeView");
@@ -48,14 +49,32 @@ function formatDate(dateString) {
   return `${year}.${String(month).padStart(2, "0")}.${String(day).padStart(2, "0")}`;
 }
 
+function formatShortDate(dateString) {
+  const date = new Date(dateString + "T00:00:00");
+
+  return `${date.getMonth() + 1}/${String(date.getDate()).padStart(2, "0")}`;
+}
+
+// 컴퓨터의 현지 날짜를 YYYY-MM-DD 형식으로 가져오기
+function getTodayString() {
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
 function getDateCount(startDate, endDate) {
   const start = new Date(startDate + "T00:00:00");
   const end = new Date(endDate + "T00:00:00");
 
   return Math.floor(
-    (Date.UTC(end.getFullYear(), end.getMonth(), end.getDate()) -
-     Date.UTC(start.getFullYear(), start.getMonth(), start.getDate()))
-    / 86400000
+    (
+      Date.UTC(end.getFullYear(), end.getMonth(), end.getDate()) -
+      Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())
+    ) / 86400000
   ) + 1;
 }
 
@@ -85,9 +104,7 @@ function updateDailyBudget() {
 
   const totalDays = getDateCount(startDate, endDate);
 
-  dailyBudgetInput.value = Math.floor(
-    targetAmount / totalDays
-  );
+  dailyBudgetInput.value = Math.floor(targetAmount / totalDays);
 }
 
 startDateInput.addEventListener("change", updateDailyBudget);
@@ -157,13 +174,11 @@ function showView(view) {
 
 function openNewChallenge() {
   challengeForm.reset();
-
   challengeIdInput.value = "";
+  dailyBudgetInput.value = "";
 
   document.getElementById("editorTitle").textContent =
     "새로운 소비 도전";
-
-  dailyBudgetInput.value = "";
 
   showView(editorView);
 }
@@ -217,9 +232,7 @@ challengeForm.addEventListener("submit", event => {
     return;
   }
 
-  // 목표 금액을 기간으로 나누어 하루 예산 자동 계산
   const dailyBudget = Math.floor(targetAmount / totalDays);
-
   dailyBudgetInput.value = dailyBudget;
 
   const existingChallenge = challenges.find(
@@ -249,7 +262,6 @@ challengeForm.addEventListener("submit", event => {
   saveData();
 
   currentPage = 1;
-
   showView(homeView);
   renderChallengeList();
 
@@ -264,6 +276,28 @@ challengeForm.addEventListener("submit", event => {
 /* =========================================
    도전 목록 표시
 ========================================= */
+
+function getChallengeTotals(challenge) {
+  const totalDays = getDateCount(
+    challenge.startDate,
+    challenge.endDate
+  );
+
+  const totalBudget = totalDays * challenge.dailyBudget;
+
+  const totalSpent = Object.values(
+    challenge.spends || {}
+  ).reduce(
+    (sum, value) => sum + (Number(value) || 0),
+    0
+  );
+
+  return {
+    totalBudget,
+    totalSpent,
+    savedAmount: totalBudget - totalSpent
+  };
+}
 
 function renderChallengeList() {
   challengeList.innerHTML = "";
@@ -293,21 +327,7 @@ function renderChallengeList() {
   );
 
   pageItems.forEach(challenge => {
-    const days = getDateCount(
-      challenge.startDate,
-      challenge.endDate
-    );
-
-    const totalBudget = days * challenge.dailyBudget;
-
-    const totalSpent = Object.values(
-      challenge.spends || {}
-    ).reduce(
-      (sum, value) => sum + (Number(value) || 0),
-      0
-    );
-
-    const savedAmount = totalBudget - totalSpent;
+    const totals = getChallengeTotals(challenge);
 
     const card = document.createElement("div");
     card.className = "challenge-card";
@@ -323,16 +343,15 @@ function renderChallengeList() {
       `${formatDate(challenge.startDate)} ~ ${formatDate(challenge.endDate)}`;
 
     const budget = document.createElement("p");
-    budget.textContent = "총 예산: " + formatMoney(totalBudget);
+    budget.textContent = "총 예산: " + formatMoney(totals.totalBudget);
 
     const spent = document.createElement("p");
-    spent.textContent = "총 지출: " + formatMoney(totalSpent);
+    spent.textContent = "총 지출: " + formatMoney(totals.totalSpent);
 
     const saved = document.createElement("p");
-    saved.textContent = "절약 금액: " + formatMoney(savedAmount);
+    saved.textContent = "절약 금액: " + formatMoney(totals.savedAmount);
 
     card.append(title, period, budget, spent, saved);
-
     challengeList.appendChild(card);
   });
 
@@ -418,11 +437,6 @@ challengeList.addEventListener("keydown", event => {
   openDetail(card.dataset.id);
 });
 
-
-/* =========================================
-   상세 화면 표시
-========================================= */
-
 function openDetail(id) {
   const challenge = challenges.find(
     item => item.id === id
@@ -439,7 +453,6 @@ function openDetail(id) {
     `${formatDate(challenge.startDate)} ~ ${formatDate(challenge.endDate)}`;
 
   renderDailyTable(challenge);
-
   showView(detailView);
 }
 
@@ -534,6 +547,112 @@ function renderDailyTable(challenge) {
 
 
 /* =========================================
+   오늘 날짜까지의 누적 금액 계산
+========================================= */
+
+function getTodayTotals(challenge) {
+  const today = getTodayString();
+
+  // 도전 기간 밖의 날짜는 계산하지 않음
+  if (today < challenge.startDate) {
+    return {
+      today,
+      elapsedDays: 0,
+      accumulatedBudget: 0,
+      accumulatedSpent: 0,
+      accumulatedSaved: 0
+    };
+  }
+
+  const lastDate = today > challenge.endDate
+    ? challenge.endDate
+    : today;
+
+  const elapsedDays = getDateCount(
+    challenge.startDate,
+    lastDate
+  );
+
+  const accumulatedBudget =
+    elapsedDays * challenge.dailyBudget;
+
+  let accumulatedSpent = 0;
+
+  for (const [date, amount] of Object.entries(
+    challenge.spends || {}
+  )) {
+    if (
+      date >= challenge.startDate &&
+      date <= lastDate
+    ) {
+      accumulatedSpent += Number(amount) || 0;
+    }
+  }
+
+  return {
+    today,
+    elapsedDays,
+    accumulatedBudget,
+    accumulatedSpent,
+    accumulatedSaved: accumulatedBudget - accumulatedSpent
+  };
+}
+
+
+/* =========================================
+   요약 카드 및 달성률
+========================================= */
+
+function updateSummary(challenge) {
+  const totals = getTodayTotals(challenge);
+
+  // 전체 설정 기간의 목표 금액
+  document.getElementById("summaryTarget").textContent =
+    formatMoney(challenge.targetAmount);
+
+  // 오늘 날짜가 표시되는 카드 제목
+  document.getElementById("summaryBudgetLabel").textContent =
+    `${formatShortDate(totals.today)} 누적예산`;
+
+  document.getElementById("summarySpentLabel").textContent =
+    `${formatShortDate(totals.today)} 누적지출`;
+
+  document.getElementById("summarySavedLabel").textContent =
+    `${formatShortDate(totals.today)} 누적 절약금액`;
+
+  // 오늘까지의 누적 금액
+  document.getElementById("summaryBudget").textContent =
+    formatMoney(totals.accumulatedBudget);
+
+  document.getElementById("summarySpent").textContent =
+    formatMoney(totals.accumulatedSpent);
+
+  document.getElementById("summarySaved").textContent =
+    formatMoney(totals.accumulatedSaved);
+
+  // 달성률은 오늘까지의 누적 절약 금액 기준
+  const percent = challenge.targetAmount > 0
+    ? Math.max(
+        0,
+        Math.min(
+          100,
+          Math.round(
+            totals.accumulatedSaved /
+            challenge.targetAmount * 100
+          )
+        )
+      )
+    : 0;
+
+  document.getElementById("progressPercent").textContent =
+    percent + "%";
+
+  document.getElementById("progressBar").style.width =
+    percent + "%";
+}
+
+
+/* =========================================
    당일 지출 입력 및 저장
 ========================================= */
 
@@ -565,7 +684,9 @@ dailyRows.addEventListener("change", event => {
 
   saveData();
 
+  // 표와 오늘 기준 요약 카드 다시 계산
   renderDailyTable(challenge);
+  renderChallengeList();
 
   const newInput = dailyRows.querySelector(
     `[data-date="${date}"]`
@@ -574,61 +695,7 @@ dailyRows.addEventListener("change", event => {
   if (newInput) {
     newInput.focus();
   }
-
-  renderChallengeList();
 });
-
-
-/* =========================================
-   요약 금액 및 달성률
-========================================= */
-
-function updateSummary(challenge) {
-  const totalDays = getDateCount(
-    challenge.startDate,
-    challenge.endDate
-  );
-
-  const totalBudget =
-    totalDays * challenge.dailyBudget;
-
-  const totalSpent = Object.values(
-    challenge.spends || {}
-  ).reduce(
-    (sum, value) => sum + (Number(value) || 0),
-    0
-  );
-
-  const savedAmount = totalBudget - totalSpent;
-
-  document.getElementById("summaryTarget").textContent =
-    formatMoney(challenge.targetAmount);
-
-  document.getElementById("summaryBudget").textContent =
-    formatMoney(totalBudget);
-
-  document.getElementById("summarySpent").textContent =
-    formatMoney(totalSpent);
-
-  document.getElementById("summarySaved").textContent =
-    formatMoney(savedAmount);
-
-  const percent = challenge.targetAmount > 0
-    ? Math.max(
-        0,
-        Math.min(
-          100,
-          Math.round(savedAmount / challenge.targetAmount * 100)
-        )
-      )
-    : 0;
-
-  document.getElementById("progressPercent").textContent =
-    percent + "%";
-
-  document.getElementById("progressBar").style.width =
-    percent + "%";
-}
 
 
 /* =========================================
@@ -703,14 +770,60 @@ document.getElementById("deleteChallengeBtn").addEventListener(
 
 
 /* =========================================
+   날짜가 바뀌면 요약 카드 갱신
+========================================= */
+
+function refreshCurrentSummary() {
+  if (!currentChallengeId) return;
+
+  const challenge = challenges.find(
+    item => item.id === currentChallengeId
+  );
+
+  if (!challenge) return;
+
+  updateSummary(challenge);
+}
+
+function scheduleMidnightRefresh() {
+  if (midnightTimer) {
+    clearTimeout(midnightTimer);
+  }
+
+  const now = new Date();
+  const nextMidnight = new Date(now);
+
+  nextMidnight.setHours(24, 0, 1, 0);
+
+  const delay = Math.max(
+    1000,
+    nextMidnight.getTime() - now.getTime()
+  );
+
+  midnightTimer = setTimeout(() => {
+    refreshCurrentSummary();
+    scheduleMidnightRefresh();
+  }, delay);
+}
+
+// 다른 탭에서 돌아오거나 절전 후 다시 열었을 때도 갱신
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    refreshCurrentSummary();
+    scheduleMidnightRefresh();
+  }
+});
+
+
+/* =========================================
    앱 시작
 ========================================= */
 
 function initializeApp() {
   loadData();
   renderChallengeList();
-
   showView(homeView);
+  scheduleMidnightRefresh();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
