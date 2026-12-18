@@ -6,22 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>나의 소비 지출 표</title>
-
-  <meta name="description" content="작은 절약이 만드는 행복한 하루. 나만의 예산과 지출을 기록하고 관리해 보세요.">
+  <meta name="description" content="나만의 예산과 지출을 기록하는 소비 관리 앱">
 
   <!-- 카카오톡 링크 미리보기 -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="나의 소비 지출 표">
-  <meta property="og:description" content="작은 절약이 만드는 행복한 하루 ♡ 매일 예산과 지출을 기록해 보세요.">
+  <meta property="og:description" content="작은 절약이 만드는 행복한 하루 ♡">
   <meta property="og:url" content="https://acok77777.github.io/spend/">
   <meta property="og:image" content="https://acok77777.github.io/spend/icon-512.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="나의 소비 지출 표">
-  <meta name="twitter:description" content="나만의 소비와 절약을 기록하는 앱">
-  <meta name="twitter:image" content="https://acok77777.github.io/spend/icon-512.png">
 
   <meta name="theme-color" content="#eee4f0">
 
@@ -33,6 +27,7 @@
 
 <body>
 
+  <!-- 상단 헤더 -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
@@ -72,6 +67,7 @@
 
     </section>
 
+
     <!-- 새 도전 만들기 -->
     <section id="editorView" class="view hidden">
 
@@ -79,7 +75,7 @@
         <div>
           <p class="eyebrow">NEW CHALLENGE</p>
           <h2 id="editorTitle">새로운 소비 도전</h2>
-          <p>기간과 목표 금액을 설정해 주세요.</p>
+          <p>기간과 목표 금액 또는 하루 예산을 입력해 주세요.</p>
         </div>
       </div>
 
@@ -99,17 +95,18 @@
 
         <label for="targetAmount">🌷목표 금액 (원) - 설정 기간 총 금액</label>
         <input type="number" id="targetAmount"
-          min="1" step="1" placeholder="예: 500000" required>
+          min="1" step="1" placeholder="예: 500000">
 
         <label for="dailyBudget">🌷하루 예산 (원)</label>
         <input type="number" id="dailyBudget"
-          min="0" placeholder="자동 계산됩니다." readonly required>
+          min="1" step="1" placeholder="하루 예산을 입력하세요.">
 
         <p class="budget-help">
-          목표 금액을 도전 기간으로 나누어 하루 예산을 자동 계산합니다.
+          목표 금액 또는 하루 예산 중 하나만 입력해도 자동 계산됩니다.
         </p>
 
         <div class="form-actions">
+
           <button type="button" id="cancelEditBtn" class="secondary-btn">
             취소
           </button>
@@ -117,10 +114,12 @@
           <button type="submit" class="primary-btn">
             저장하기
           </button>
+
         </div>
 
       </form>
     </section>
+
 
     <!-- 상세 기록 -->
     <section id="detailView" class="view hidden">
@@ -135,6 +134,7 @@
         <p id="detailPeriod"></p>
       </div>
 
+      <!-- 요약 금액 -->
       <div class="summary-grid">
 
         <div class="summary-card">
@@ -159,7 +159,9 @@
 
       </div>
 
+      <!-- 목표 달성률 -->
       <div class="progress-card">
+
         <div class="progress-heading">
           <span>목표 달성률</span>
           <strong id="progressPercent">0%</strong>
@@ -168,8 +170,10 @@
         <div class="progress-track">
           <div id="progressBar" class="progress-bar"></div>
         </div>
+
       </div>
 
+      <!-- 날짜별 지출 표 -->
       <div class="table-heading">
         <div>
           <h3>날짜별 지출 기록</h3>
@@ -178,7 +182,9 @@
       </div>
 
       <div class="table-wrap">
+
         <table class="spending-table">
+
           <thead>
             <tr>
               <th>날짜</th>
@@ -190,10 +196,14 @@
           </thead>
 
           <tbody id="dailyRows"></tbody>
+
         </table>
+
       </div>
 
+      <!-- 수정 및 삭제 -->
       <div class="detail-actions">
+
         <button id="editChallengeBtn" class="secondary-btn">
           도전 수정
         </button>
@@ -201,12 +211,15 @@
         <button id="deleteChallengeBtn" class="delete-btn">
           도전 삭제
         </button>
+
       </div>
 
     </section>
 
   </main>
 
+
+  <!-- 하단 -->
   <footer class="app-footer">
     <p>MY SPENDING JOURNAL ♡</p>
     <span>오늘도 현명한 소비를 응원합니다.</span>
