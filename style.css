@@ -801,7 +801,7 @@ button {
 
 /* 날짜별 기록 글씨 */
 .spending-table td {
-  font-size: 24px !important;
+  font-size: 20px !important;
   font-weight: 800;
 }
 
@@ -813,7 +813,7 @@ button {
 
 /* 당일 지출 입력 글씨 */
 .spending-table input {
-  font-size: 22px !important;
+  font-size: 20px !important;
   font-weight: 800;
 }
 
@@ -824,13 +824,13 @@ button {
   }
 
   .spending-table td:first-child {
-    font-size: 22px !important;
+    font-size: 20px !important;
     text-align: left !important;
     justify-content: flex-start !important;
   }
 
   .spending-table td::before {
-    font-size: 16px !important;
+    font-size: 14px !important;
   }
 
   .spending-table input {
