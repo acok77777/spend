@@ -1,0 +1,27 @@
+
+{
+  "name": "나의 소비 지출 표",
+  "short_name": "소비 지출 표",
+  "description": "나만의 예산과 소비, 절약 금액을 기록하는 앱",
+
+  "start_url": "./",
+  "scope": "./",
+
+  "display": "standalone",
+
+  "background_color": "#faf7fa",
+  "theme_color": "#f7eef4",
+
+  "lang": "ko",
+
+  "orientation": "portrait",
+
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
