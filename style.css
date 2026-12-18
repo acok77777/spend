@@ -692,7 +692,7 @@ button {
   }
 
   .spending-table td:nth-child(1)::before {
-    content: "🌷 날짜";
+    content: "🌷";
     color: #9c7da5;
     font-size: 12px;
   }
