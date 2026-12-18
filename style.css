@@ -264,6 +264,12 @@ button {
   box-shadow: 0 0 0 3px rgba(168, 140, 175, 0.12);
 }
 
+.budget-help {
+  margin: 12px 0 0;
+  color: var(--subtext);
+  font-size: 12px;
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;
@@ -288,6 +294,11 @@ button {
 .secondary-btn:hover,
 .back-btn:hover {
   background: var(--lavender-light);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .delete-btn {
@@ -465,6 +476,8 @@ button {
   border-radius: 8px;
   text-align: right;
   outline: none;
+  background: #fff;
+  color: var(--text);
 }
 
 .spending-table input:focus {
@@ -479,6 +492,27 @@ button {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 24px;
+}
+
+/* Empty Message */
+
+.empty-message {
+  padding: 40px 20px;
+  border: 1px dashed #e7dce8;
+  border-radius: 18px;
+  background: #fffafd;
+  text-align: center;
+}
+
+.empty-message h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.empty-message p {
+  margin: 0;
+  color: var(--subtext);
+  font-size: 13px;
 }
 
 /* Footer */
@@ -501,7 +535,9 @@ button {
   font-size: 12px;
 }
 
-/* Mobile */
+/* =========================================
+   Mobile
+========================================= */
 
 @media (max-width: 700px) {
 
@@ -568,9 +604,157 @@ button {
   .form-actions button {
     flex: 1;
   }
+
+  /* 모바일 날짜별 카드 */
+
+  .table-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .spending-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+  }
+
+  .spending-table thead {
+    display: none;
+  }
+
+  .spending-table tbody {
+    display: grid;
+    gap: 13px;
+  }
+
+  .spending-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+    padding: 13px;
+    border: 1px solid #eee3ee;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #fffafd, #fff8f2);
+    box-shadow: 0 5px 16px rgba(90, 70, 95, 0.06);
+  }
+
+  /* 두 번째 카드 색상 */
+  .spending-table tbody tr:nth-child(3n + 2) {
+    background: linear-gradient(135deg, #f8fbff, #fff9fb);
+    border-color: #e4eaf2;
+  }
+
+  /* 세 번째 카드 색상 */
+  .spending-table tbody tr:nth-child(3n) {
+    background: linear-gradient(135deg, #f7fcf8, #fffdf5);
+    border-color: #e3eee5;
+  }
+
+  .spending-table td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 7px;
+    border: 0;
+    white-space: normal;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .spending-table td::before {
+    display: block;
+    color: #938797;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  /* 날짜는 카드 상단 전체 */
+  .spending-table td:nth-child(1) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 7px 10px;
+    margin-bottom: 2px;
+    border-bottom: 1px dashed #eadfea;
+    color: #8e7098;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .spending-table td:nth-child(1)::before {
+    content: "🌷 날짜";
+    color: #9c7da5;
+    font-size: 12px;
+  }
+
+  .spending-table td:nth-child(2)::before {
+    content: "🌼 예산금 누적";
+  }
+
+  .spending-table td:nth-child(3)::before {
+    content: "🍰 당일 지출";
+  }
+
+  .spending-table td:nth-child(4)::before {
+    content: "🧁 지출 누적";
+  }
+
+  .spending-table td:nth-child(5)::before {
+    content: "🌸 절약 금액";
+  }
+
+  .spending-table td:nth-child(2) {
+    color: #668c78;
+  }
+
+  .spending-table td:nth-child(3) {
+    color: #bd8170;
+  }
+
+  .spending-table td:nth-child(4) {
+    color: #8c79a0;
+  }
+
+  .spending-table td:nth-child(5) {
+    color: #bd7890;
+  }
+
+  .spending-table input {
+    width: 100%;
+    min-width: 0;
+    min-height: 35px;
+    padding: 5px 7px;
+    border: 1px solid #eadde9;
+    border-radius: 8px;
+    background: #fff;
+    color: #5b4c60;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .table-heading h3::before {
+    content: "🧁 ";
+  }
+
+  .detail-header h2::before {
+    content: "🌷 ";
+  }
 }
 
-/* Small Mobile */
+/* =========================================
+   Small Mobile
+========================================= */
 
 @media (max-width: 380px) {
 
@@ -586,4 +770,21 @@ button {
     font-size: 17px;
   }
 
+  .spending-table tbody tr {
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .spending-table td {
+    padding: 7px 5px;
+    font-size: 11px;
+  }
+
+  .spending-table td::before {
+    font-size: 9px;
+  }
+
+  .spending-table input {
+    font-size: 11px;
+  }
 }
