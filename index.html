@@ -27,7 +27,6 @@
 
 <body>
 
-  <!-- 상단 헤더 -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
@@ -67,7 +66,6 @@
 
     </section>
 
-
     <!-- 새 도전 만들기 -->
     <section id="editorView" class="view hidden">
 
@@ -94,12 +92,14 @@
         <input type="date" id="endDate" required>
 
         <label for="targetAmount">🌷목표 금액 (원) - 설정 기간 총 금액</label>
-        <input type="number" id="targetAmount"
-          min="1" step="1" placeholder="예: 500000">
+        <input type="text" id="targetAmount"
+          inputmode="numeric" autocomplete="off"
+          placeholder="예: 500,000">
 
         <label for="dailyBudget">🌷하루 예산 (원)</label>
-        <input type="number" id="dailyBudget"
-          min="1" step="1" placeholder="하루 예산을 입력하세요.">
+        <input type="text" id="dailyBudget"
+          inputmode="numeric" autocomplete="off"
+          placeholder="하루 예산을 입력하세요.">
 
         <p class="budget-help">
           목표 금액 또는 하루 예산 중 하나만 입력해도 자동 계산됩니다.
@@ -119,7 +119,6 @@
 
       </form>
     </section>
-
 
     <!-- 상세 기록 -->
     <section id="detailView" class="view hidden">
@@ -218,8 +217,6 @@
 
   </main>
 
-
-  <!-- 하단 -->
   <footer class="app-footer">
     <p>MY SPENDING JOURNAL ♡</p>
     <span>오늘도 현명한 소비를 응원합니다.</span>
