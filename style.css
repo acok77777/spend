@@ -788,3 +788,52 @@ button {
     font-size: 11px;
   }
 }
+
+/* =========================================
+   날짜별 지출 기록 글씨 크게 보기
+========================================= */
+
+/* 표 제목 */
+.spending-table th {
+  font-size: 20px !important;
+  font-weight: 800;
+}
+
+/* 날짜별 기록 글씨 */
+.spending-table td {
+  font-size: 24px !important;
+  font-weight: 800;
+}
+
+/* 날짜는 왼쪽 정렬 */
+.spending-table td:first-child {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* 당일 지출 입력 글씨 */
+.spending-table input {
+  font-size: 22px !important;
+  font-weight: 800;
+}
+
+/* 모바일 화면 */
+@media (max-width: 700px) {
+  .spending-table td {
+    font-size: 20px !important;
+  }
+
+  .spending-table td:first-child {
+    font-size: 22px !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+  }
+
+  .spending-table td::before {
+    font-size: 16px !important;
+  }
+
+  .spending-table input {
+    font-size: 19px !important;
+  }
+}
