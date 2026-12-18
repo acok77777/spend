@@ -1,0 +1,260 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7eef4">
+  <meta name="description" content="나의 소비 지출 표">
+  <title>나의 소비 지출 표</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div class="brand-mark">♡</div>
+      <div>
+        <p class="eyebrow">MY SAVING JOURNAL</p>
+        <h1>나의 소비 지출 표</h1>
+      </div>
+      <button class="icon-button" id="homeBtn">⌂</button>
+    </header>
+
+    <main>
+
+      <!-- 첫 화면 -->
+      <section id="homeView">
+
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <span class="pill">오늘도 차곡차곡</span>
+            <h2>작은 기록이 만드는<br>
+              <em>큰 절약 습관</em>
+            </h2>
+            <p>나만의 예산을 정하고 하루하루 기록해 보세요.</p>
+          </div>
+          <div class="welcome-art">₩</div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MY CHALLENGES</p>
+            <h2>나의 도전 목록</h2>
+          </div>
+          <span class="count-label" id="totalCount">0개의 도전</span>
+        </div>
+
+        <button class="create-card" id="createBtn">
+          <span class="plus">＋</span>
+          <span>
+            <strong>새 도전 만들기</strong>
+            <small>기간과 목표 금액을 설정해 보세요.</small>
+          </span>
+          <span class="chevron">›</span>
+        </button>
+
+        <div id="challengeList" class="challenge-list"></div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✿</div>
+          <strong>아직 저장된 도전이 없어요.</strong>
+          <p>새 도전 만들기를 눌러 첫 기록을 시작해 보세요.</p>
+        </div>
+
+        <nav class="pagination" id="pagination"></nav>
+
+      </section>
+
+      <!-- 새 도전 만들기 -->
+      <section id="editorView" class="hidden">
+
+        <button class="back-link" id="editorBack">
+          ← 목록으로
+        </button>
+
+        <div class="page-title">
+          <p class="eyebrow">NEW CHALLENGE</p>
+          <h2 id="editorTitle">새 도전 만들기</h2>
+          <p>나에게 맞는 기간과 예산을 설정해 주세요.</p>
+        </div>
+
+        <form id="challengeForm" class="panel">
+
+          <label>
+            도전 이름
+            <input
+              id="challengeName"
+              maxlength="40"
+              placeholder="예: 12월 생활비 절약"
+              required>
+          </label>
+
+          <div class="form-grid">
+
+            <label>
+              시작 날짜
+              <input type="date" id="startDate" required>
+            </label>
+
+            <label>
+              종료 날짜
+              <input type="date" id="endDate" required>
+            </label>
+
+          </div>
+
+          <label>
+            목표 금액 (원)
+            <input
+              type="number"
+              id="goalAmount"
+              min="0"
+              step="1000"
+              placeholder="예: 300000"
+              required>
+          </label>
+
+          <label>
+            하루 예산 금액 (원)
+            <input
+              type="number"
+              id="dailyBudget"
+              min="0"
+              step="1000"
+              placeholder="예: 20000"
+              required>
+          </label>
+
+          <p class="helper">
+            하루 예산을 입력하면 날짜별 예산 누적액이 자동 계산됩니다.
+          </p>
+
+          <div class="form-actions">
+            <button type="button" class="btn secondary" id="cancelEditor">
+              취소
+            </button>
+
+            <button type="submit" class="btn primary">
+              도전 저장하기
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- 소비 지출 표 -->
+      <section id="detailView" class="hidden">
+
+        <button class="back-link" id="detailBack">
+          ← 목록으로
+        </button>
+
+        <div class="detail-heading">
+          <div>
+            <p class="eyebrow">MY CHALLENGE</p>
+            <h2 id="detailName"></h2>
+            <p id="detailPeriod" class="muted"></p>
+          </div>
+
+          <button class="more-button" id="moreBtn">•••</button>
+        </div>
+
+        <div class="summary-grid">
+
+          <article class="summary-card lilac">
+            <span>목표 금액</span>
+            <strong id="sumGoal">0원</strong>
+          </article>
+
+          <article class="summary-card mint">
+            <span>누적 예산</span>
+            <strong id="sumBudget">0원</strong>
+          </article>
+
+          <article class="summary-card peach">
+            <span>누적 지출</span>
+            <strong id="sumSpent">0원</strong>
+          </article>
+
+          <article class="summary-card cream">
+            <span>절약 금액</span>
+            <strong id="sumSaved">0원</strong>
+          </article>
+
+        </div>
+
+        <div class="progress-panel panel">
+          <div class="progress-top">
+            <strong>목표 달성 현황</strong>
+            <b id="progressText">0%</b>
+          </div>
+
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+
+          <p id="progressCaption" class="helper"></p>
+        </div>
+
+        <div class="table-heading">
+          <div>
+            <p class="eyebrow">DAILY RECORD</p>
+            <h3>날짜별 소비 기록</h3>
+          </div>
+
+          <span class="scroll-hint">좌우로 밀어보기 ↔</span>
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+            <thead>
+              <tr>
+                <th>날짜</th>
+                <th>예산금 누적</th>
+                <th>당일 지출</th>
+                <th>지출 누적</th>
+                <th>절약 금액</th>
+              </tr>
+            </thead>
+
+            <tbody id="dailyRows"></tbody>
+          </table>
+
+        </div>
+
+        <div class="detail-actions">
+          <button class="btn secondary" id="editBtn">
+            도전 수정
+          </button>
+
+          <button class="btn danger-outline" id="deleteBtn">
+            도전 삭제
+          </button>
+        </div>
+
+        <p class="footnote">
+          지출을 입력하면 누적 지출과 절약 금액이 자동 계산됩니다.
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer>
+      오늘의 기록이 내일의 여유가 되도록 ♡
+    </footer>
+
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="./app.js"></script>
+
+</body>
+</html>
