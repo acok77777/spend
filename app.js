@@ -603,6 +603,7 @@ function getTodayTotals(challenge) {
 }
 
 
+
 /* =========================================
    요약 카드
 ========================================= */
@@ -610,17 +611,33 @@ function getTodayTotals(challenge) {
 function updateSummary(challenge) {
   const totals = getTodayTotals(challenge);
 
+  // 표시할 날짜 결정
+  let displayDate;
+
+  if (totals.today < challenge.startDate) {
+    // 도전 시작 전에는 시작 날짜
+    displayDate = challenge.startDate;
+  } else if (totals.today > challenge.endDate) {
+    // 도전 종료 후에는 종료 날짜
+    displayDate = challenge.endDate;
+  } else {
+    // 도전 진행 중에는 오늘 날짜
+    displayDate = totals.today;
+  }
+
+  const dateLabel = formatShortDate(displayDate);
+
   document.getElementById("summaryTarget").textContent =
     formatMoney(challenge.targetAmount);
 
   document.getElementById("summaryBudgetLabel").textContent =
-    `${formatShortDate(totals.today)} 누적예산`;
+    `${dateLabel} 누적예산`;
 
   document.getElementById("summarySpentLabel").textContent =
-    `${formatShortDate(totals.today)} 누적지출`;
+    `${dateLabel} 누적지출`;
 
   document.getElementById("summarySavedLabel").textContent =
-    `${formatShortDate(totals.today)} 누적 절약금액`;
+    `${dateLabel} 누적 절약금액`;
 
   document.getElementById("summaryBudget").textContent =
     formatMoney(totals.accumulatedBudget);
@@ -640,7 +657,6 @@ function updateSummary(challenge) {
   document.getElementById("progressPercent").textContent = percent + "%";
   document.getElementById("progressBar").style.width = percent + "%";
 }
-
 
 /* =========================================
    지출 입력 및 저장
