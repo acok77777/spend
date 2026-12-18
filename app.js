@@ -1,3 +1,4 @@
+
 /* =========================================
    나의 소비 지출 표
    쉼표 금액 표시 + 양방향 예산 자동 계산
@@ -631,7 +632,6 @@ function updateSummary(challenge) {
     formatMoney(totals.accumulatedSaved);
 
   // 절약률 = 누적 절약금액 ÷ 누적예산 × 100
-  // 예: 누적예산 100,000원 / 누적 절약금액 30,000원 = 30%
   const percent = totals.accumulatedBudget > 0
     ? Math.round(
         totals.accumulatedSaved /
@@ -639,11 +639,10 @@ function updateSummary(challenge) {
       )
     : 0;
 
-  // 실제 절약률 표시 (초과 지출 시 마이너스 가능)
-  document.getElementById("progressPercent").textContent =
-    percent + "%";
+  // 절약률 표시
+  document.getElementById("progressPercent").textContent = percent + "%";
 
-  // 진행 막대 너비는 0~100% 범위로 제한
+  // 진행 막대 너비는 0~100%로 제한
   document.getElementById("progressBar").style.width =
     Math.max(0, Math.min(100, percent)) + "%";
 }
