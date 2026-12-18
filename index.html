@@ -59,6 +59,7 @@
 
     </section>
 
+
     <!-- 새 도전 만들기 -->
     <section id="editorView" class="view hidden">
 
@@ -66,7 +67,7 @@
         <div>
           <p class="eyebrow">NEW CHALLENGE</p>
           <h2 id="editorTitle">새로운 소비 도전</h2>
-          <p>기간과 예산을 설정해 주세요.</p>
+          <p>기간과 목표 금액을 설정해 주세요.</p>
         </div>
       </div>
 
@@ -83,16 +84,25 @@
         >
 
         <label for="startDate">시작 날짜</label>
-        <input type="date" id="startDate" required>
+        <input
+          type="date"
+          id="startDate"
+          required
+        >
 
         <label for="endDate">종료 날짜</label>
-        <input type="date" id="endDate" required>
+        <input
+          type="date"
+          id="endDate"
+          required
+        >
 
         <label for="targetAmount">목표 금액 (원)</label>
         <input
           type="number"
           id="targetAmount"
-          min="0"
+          min="1"
+          step="1"
           placeholder="예: 500000"
           required
         >
@@ -102,23 +112,38 @@
           type="number"
           id="dailyBudget"
           min="0"
-          placeholder="예: 20000"
+          placeholder="목표 금액과 기간을 입력하면 자동 계산됩니다."
+          readonly
           required
         >
 
+        <p class="budget-help">
+          목표 금액을 도전 기간으로 나누어 하루 예산을 자동 계산합니다.
+        </p>
+
         <div class="form-actions">
-          <button type="button" id="cancelEditBtn" class="secondary-btn">
+
+          <button
+            type="button"
+            id="cancelEditBtn"
+            class="secondary-btn"
+          >
             취소
           </button>
 
-          <button type="submit" class="primary-btn">
+          <button
+            type="submit"
+            class="primary-btn"
+          >
             저장하기
           </button>
+
         </div>
 
       </form>
 
     </section>
+
 
     <!-- 상세 소비 기록 -->
     <section id="detailView" class="view hidden">
@@ -197,11 +222,17 @@
 
       <div class="detail-actions">
 
-        <button id="editChallengeBtn" class="secondary-btn">
+        <button
+          id="editChallengeBtn"
+          class="secondary-btn"
+        >
           도전 수정
         </button>
 
-        <button id="deleteChallengeBtn" class="delete-btn">
+        <button
+          id="deleteChallengeBtn"
+          class="delete-btn"
+        >
           도전 삭제
         </button>
 
@@ -210,6 +241,7 @@
     </section>
 
   </main>
+
 
   <footer class="app-footer">
     <p>MY SPENDING JOURNAL ♡</p>
