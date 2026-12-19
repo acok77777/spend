@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "spend-app-v3";
+const CACHE_NAME = "spend-app-v4";
 
 const FILES = [
   "./",
