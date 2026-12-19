@@ -1,4 +1,3 @@
-
 /* ==============================
    나의 소비 지출 표
    Pastel Premium Design
@@ -635,22 +634,22 @@ button {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 9px;
     padding: 13px;
-    border: 1px solid #eee3ee;
+    border: 1px solid #dfcfe2;
     border-radius: 17px;
-    background: linear-gradient(135deg, #fffafd, #fff8f2);
-    box-shadow: 0 5px 16px rgba(90, 70, 95, 0.06);
+    background: linear-gradient(135deg, #f4eaf6, #f9ece7);
+    box-shadow: 0 5px 18px rgba(90, 70, 95, 0.11);
   }
 
   /* 두 번째 카드 색상 */
   .spending-table tbody tr:nth-child(3n + 2) {
-    background: linear-gradient(135deg, #f8fbff, #fff9fb);
-    border-color: #e4eaf2;
+    background: linear-gradient(135deg, #eaf0fa, #f7eaf0);
+    border-color: #ccd9eb;
   }
 
   /* 세 번째 카드 색상 */
   .spending-table tbody tr:nth-child(3n) {
-    background: linear-gradient(135deg, #f7fcf8, #fffdf5);
-    border-color: #e3eee5;
+    background: linear-gradient(135deg, #e7f3e9, #f7f0dc);
+    border-color: #cbdecc;
   }
 
   .spending-table td {
@@ -835,5 +834,36 @@ button {
 
   .spending-table input {
     font-size: 19px !important;
+  }
+}
+
+
+/* =========================================
+   날짜별 지출 내용 메모
+========================================= */
+.spending-table .daily-spend-note {
+  width: 190px;
+  min-width: 150px;
+  text-align: left;
+  font-size: 14px !important;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .spending-table td:nth-child(6) {
+    grid-column: 1 / -1;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .spending-table td:nth-child(6)::before {
+    content: "📝 지출 내용";
+  }
+
+  .spending-table .daily-spend-note {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    font-size: 14px !important;
   }
 }
