@@ -1,4 +1,3 @@
-
 /* =========================================
    나의 소비 지출 표
    쉼표 금액 표시 + 양방향 예산 자동 계산
@@ -178,6 +177,7 @@ function loadData() {
 
     challenges.forEach(challenge => {
       if (!challenge.spends) challenge.spends = {};
+      if (!challenge.spendNotes) challenge.spendNotes = {};
 
       // 기존 기록이 문자열로 저장된 경우 숫자로 정리
       challenge.targetAmount = parseMoney(challenge.targetAmount);
@@ -302,7 +302,8 @@ challengeForm.addEventListener("submit", event => {
     endDate,
     targetAmount,
     dailyBudget,
-    spends: existing ? { ...(existing.spends || {}) } : {}
+    spends: existing ? { ...(existing.spends || {}) } : {},
+    spendNotes: existing ? { ...(existing.spendNotes || {}) } : {}
   };
 
   if (existing) {
@@ -547,6 +548,17 @@ function renderDailyTable(challenge) {
     const savedCell = document.createElement("td");
     savedCell.textContent = formatMoney(savedAmount);
 
+    // 날짜별 지출 내용 메모
+    const noteCell = document.createElement("td");
+    const noteInput = document.createElement("input");
+    noteInput.type = "text";
+    noteInput.className = "daily-spend-note";
+    noteInput.placeholder = "무엇을 샀나요?";
+    noteInput.value = (challenge.spendNotes && challenge.spendNotes[dateString]) || "";
+    noteInput.dataset.date = dateString;
+    noteInput.setAttribute("aria-label", dateString + " 지출 내용");
+    noteCell.appendChild(noteInput);
+
     if (savedAmount < 0) {
       savedCell.style.color = "#d47d84";
     }
@@ -556,7 +568,8 @@ function renderDailyTable(challenge) {
       budgetCell,
       spentCell,
       totalSpentCell,
-      savedCell
+      savedCell,
+      noteCell
     );
 
     dailyRows.appendChild(row);
@@ -564,6 +577,26 @@ function renderDailyTable(challenge) {
 
   updateSummary(challenge);
 }
+
+
+/* =========================================
+   지출 내용 메모 자동 저장
+========================================= */
+
+dailyRows.addEventListener("input", event => {
+  const input = event.target.closest(".daily-spend-note");
+  if (!input) return;
+
+  const challenge = challenges.find(
+    item => item.id === currentChallengeId
+  );
+  if (!challenge) return;
+
+  if (!challenge.spendNotes) challenge.spendNotes = {};
+
+  challenge.spendNotes[input.dataset.date] = input.value;
+  saveData();
+});
 
 
 /* =========================================
